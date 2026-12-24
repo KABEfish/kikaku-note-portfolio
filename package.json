@@ -1,0 +1,33 @@
+{
+  "name": "editor-studio",
+  "private": true,
+  "engines": {
+    "node": ">=24"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "node dev.mjs",
+    "test": "node scripts/check.mjs",
+    "check": "node scripts/check.mjs --quick",
+    "format": "prettier --write \"*.{js,mjs,css}\" \"{src,cloud,scripts,tests}/**/*.{js,mjs,cjs,ts,tsx,css}\"",
+    "format:check": "prettier --check \"*.{js,mjs,css}\" \"{src,cloud,scripts,tests}/**/*.{js,mjs,cjs,ts,tsx,css}\"",
+    "build:demo": "node offline.mjs",
+    "build:cloud": "node scripts/cloud-build.mjs",
+    "dev:vite": "vite build --watch",
+    "build": "tsc --noEmit && vite build"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "react-router": "^7.18.8"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "jose": "6.3.1",
+    "prettier": "3.10.3",
+    "typescript": "^5.7.0",
+    "vite": "^6.0.0",
+    "wrangler": "4.177.0"
+  }
+}

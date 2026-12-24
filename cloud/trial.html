@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>実AIの第3回検証 | 企画ノート</title>
+<style>
+body{margin:6vh auto;padding:0 20px;max-width:640px;font:16px/1.8 system-ui;color:#203c34;background:#f6f8f5}
+h1{font-size:1.6rem}a{color:#145d48}section{background:white;padding:1.5em;border:1px solid #d6e1dc;border-radius:12px}
+button{font:inherit;padding:.5em 1em;border:0;border-radius:8px;color:white;background:#145d48;cursor:pointer}
+button:disabled{background:#e3e9e6;color:#495951;cursor:default}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<a href="/">企画ノートへ戻る</a>
+<h1>実AIの第3回検証</h1>
+<p>開発用・1回限定。下の架空メモと編集指示、出力形式だけをOpenAIに送ります。保存済みの企画や対話は送りません。</p>
+<details>
+<summary id="firstSummary">初回の記録</summary>
+<pre id="first"></pre>
+</details>
+<details>
+<summary id="secondSummary">第2回の記録</summary>
+<pre id="second"></pre>
+</details>
+<section>
+<strong id="memo"></strong>
+<p id="quote"></p>
+<p id="state" role="status">確認中…</p>
+<p id="diagnosis"></p>
+<button id="run" disabled>第3回を1回だけ送信する</button>
+<pre id="result"></pre>
+</section>
+<p>予約額が{{maxReservationYen}}円を超える場合は送信しません。1ドル{{yen}}円換算の試算です。結果が未確定の場合は再送せず、利用明細と照合してください。</p>
+<script type="module">
+const el=id=>document.getElementById(id)
+const run=el('run')
+async function show(options){
+  run.disabled=true
+  try{
+    const response=await fetch('/api/trial',options)
+    const data=await response.json()
+    if(!response.ok)throw Error()
+    for(const [key,label] of [['first','初回'],['second','第2回']]){
+      const old=data[key]
+      el(key+'Summary').textContent=label+'の記録'+(old
+        ? ' ・ '+old.status+' ・ 予約残高 '+old.heldYen.toFixed(4)+'円'
+        : 'がありません')
+      el(key).textContent=old?JSON.stringify(old,null,2):''
+    }
+    const r=data.entry
+    el('memo').textContent=data.message
+    el('quote').textContent=data.model+' ・ 最大出力 '+data.limit+' トークン ・ 予約額 '+(data.estimate?.toFixed(2)??'不明')+'円'
+    el('state').textContent=r?'第3回 ・ '+r.status+' ・ 精算額 '+(r.costYen==null?'不明':r.costYen.toFixed(4)+'円')+' ・ 予約残高 '+r.heldYen.toFixed(4)+'円':
+      data.enabled?'送信できます。利用料が発生します。':'第3回は送信できません。送信許可と予算を確認してください。'
+    if(r){
+      const d=r.diagnostics
+      const stages={transport:'通信開始・接続',http:'HTTP応答',response:'応答の読み込み',output:'回答の検証',usage:'使用量の精算',completed:'完了'}
+      el('diagnosis').textContent=d
+        ? [stages[d.stage],d.code,d.http?'HTTP '+d.http:'HTTP応答なし',d.elapsedMs+' ms',d.requestId].filter(Boolean).join(' ・ ')
+        : r.status==='処理中'?'処理中です。':'診断記録がないため、この画面では原因を特定できません。'
+      el('result').textContent=JSON.stringify(r,null,2)
+    }
+    run.disabled=!data.enabled
+  }catch{el('state').textContent='結果を確認できません。再送せずページを再読み込みしてください。'}
+}
+run.onclick=()=>{
+  if(!confirm('第3回の有料検証を実行しますか？ 過去2回の記録は残ります。失敗しても再送できません。'))return
+  el('state').textContent='送信中…'
+  show({method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({confirm:'third-live-trial'})})
+}
+show()
+</script>
+</html>

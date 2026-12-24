@@ -1,0 +1,137 @@
+{
+  "type": "object",
+  "properties": {
+    "answer": {
+      "type": "string"
+    },
+    "drafts": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "enum": [
+                  "title",
+                  "subtitle",
+                  "copy",
+                  "overview",
+                  "target",
+                  "purpose",
+                  "outcome",
+                  "differentiation",
+                  "structure",
+                  "extras",
+                  "bookstore",
+                  "ecommerce",
+                  "corporate",
+                  "otherPromotion"
+                ]
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "key",
+              "value"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "key": {
+                "type": "string",
+                "enum": [
+                  "chapters"
+                ]
+              },
+              "value": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "number": {
+                      "type": "integer"
+                    },
+                    "title": {
+                      "type": "string"
+                    },
+                    "content": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "number",
+                    "title",
+                    "content"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "key",
+              "value"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "suggestions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "enum": [
+              "genre",
+              "releaseOn",
+              "priceTaxIncluded",
+              "priceBase",
+              "firstPrint",
+              "format",
+              "pages",
+              "colors",
+              "binding",
+              "ebook",
+              "authors",
+              "comparables",
+              "financialPlan"
+            ]
+          },
+          "proposal": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "key",
+          "proposal",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "question": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "answer",
+    "drafts",
+    "suggestions",
+    "question"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,57 @@
+{
+  "main": "cloud/entry.mjs",
+  "rules": [
+    {
+      "type": "Text",
+      "globs": ["**/editor.md"],
+      "fallthrough": true
+    }
+  ],
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "env": {
+    "dev": {
+      "name": "example-portfolio-dev",
+      "assets": {
+        "directory": "./.wrangler/site",
+        "binding": "ASSETS",
+        "run_worker_first": true
+      },
+      "workers_dev": true,
+      "preview_urls": false,
+      "vars": {
+        "STAGE": "dev"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "example-db-dev",
+          "database_id": "REPLACE_WITH_DEV_DATABASE_ID",
+          "migrations_dir": "migrations"
+        }
+      ]
+    },
+    "demo": {
+      "name": "example-portfolio-demo",
+      "assets": {
+        "directory": "./.wrangler/site",
+        "binding": "ASSETS",
+        "run_worker_first": true
+      },
+      "workers_dev": true,
+      "preview_urls": false,
+      "vars": {
+        "STAGE": "demo"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "example-db-demo",
+          "database_id": "REPLACE_WITH_DEMO_DATABASE_ID",
+          "migrations_dir": "migrations"
+        }
+      ]
+    }
+  }
+}

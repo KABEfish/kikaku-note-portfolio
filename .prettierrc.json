@@ -1,0 +1,9 @@
+{
+  "printWidth": 100,
+  "tabWidth": 2,
+  "singleQuote": true,
+  "quoteProps": "preserve",
+  "semi": false,
+  "endOfLine": "lf",
+  "embeddedLanguageFormatting": "off"
+}

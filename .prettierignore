@@ -1,0 +1,9 @@
+/demo.html
+dist/
+.wrangler/
+coverage/
+artifacts/
+test-results/
+playwright-report/
+package-lock.json
+tests/package-lock.json
